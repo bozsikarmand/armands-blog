@@ -1,6 +1,5 @@
 baseURL = "http://example.org"
 title = "Hugo Zzo Theme"
-theme = "zzo"
 
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = true
@@ -51,3 +50,25 @@ googleAnalytics = ""
   category = "categories"
   tag = "tags"
   series = "series"
+
+# Téma-lista: ez a téma + az armands-ui komponens (dizájnréteg, Iconoir ikonok,
+# icon.html, zászlók). Futtatás: cd exampleSite && hugo server --themesDir ../..
+# → a két repónak egymás mellett kell lennie (../../armands-blog-theme és
+# ../../armands-ui). Az armands-ui-ból csak a blog által használt részek.
+[module]
+  [[module.imports]]
+    path = "armands-blog-theme"
+  [[module.imports]]
+    path = "armands-ui"
+    [[module.imports.mounts]]
+      source = "assets"
+      target = "assets"
+    [[module.imports.mounts]]
+      source = "layouts"
+      target = "layouts"
+    [[module.imports.mounts]]
+      source = "static/assets/stylesheets/armands-ui.css"
+      target = "assets/sass/armands-ui.css"
+    [[module.imports.mounts]]
+      source = "static/assets/flags"
+      target = "static/assets/flags"

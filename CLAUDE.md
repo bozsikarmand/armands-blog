@@ -13,6 +13,7 @@ Hugo blog for armands.blog (EN default in subdir, plus HU), theme "armands-blog"
 
 ## Gotchas
 - Theme workflow: commit in armands-blog-theme (origin main) -> vendored copy here -> "Sync theme" commit. Do not edit `themes/armands-blog/` directly.
+- Design layer (`@use 'armands-ui'`), Iconoir icons + `icon.html` and flags come from the `armands-ui` git submodule at `themes/armands-ui` (`[[module.imports]]` with restricted mounts in `config/_default/config.toml`). Update: `git submodule update --remote themes/armands-ui`; after cloning: `git submodule update --init`.
 - Keep `docs/` and `public-visual/` as build artifacts; avoid reading them.
 - Blog theme structure/menu is intentionally not unified with other sites.
 - Shared ecosystem rules (armands-ui design layer, responsiveness, icons, CSP, visual tests) are in AGENTS.md (Hungarian); read it before UI changes.

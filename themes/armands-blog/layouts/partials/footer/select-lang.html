@@ -20,7 +20,7 @@
       {{ end }}
       <a href="{{ $url }}" hreflang="{{ $lang }}" lang="{{ $lang }}"
          class="lang-switch__item{{ if eq $lang $pageLang }} is-active{{ end }}">
-        <img src="{{ (printf "/flags/%s.svg" $flag) | relURL }}" alt="" width="18" height="13" loading="lazy">
+        <img src="{{ (printf "/assets/flags/%s.svg" $flag) | relURL }}" alt="" width="18" height="13" loading="lazy">
         <span>{{ .Language.Label }}</span>
       </a>
     {{ end }}

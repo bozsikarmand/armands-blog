@@ -98,6 +98,13 @@ From the root of themes/zzo/exampleSite:
 hugo server --themesDir ../..
 ```
 
+> **armands fork:** the design layer, the Iconoir icons + `icon.html` and the
+> flags come from the separate `armands-ui` component
+> (https://gitlab.com/bozsikarmand/armands-ui). The example site imports it via
+> `[[module.imports]]` (see `exampleSite/config/_default/config.toml`), so check
+> it out next to this theme (`../armands-ui` beside `../armands-blog-theme`)
+> and run the command above from `armands-blog-theme/exampleSite`.
+
 ## Configuration
 
 0. From the root of your site: delete config.toml file and add the files below

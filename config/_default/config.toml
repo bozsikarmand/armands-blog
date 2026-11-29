@@ -1,6 +1,5 @@
 baseURL = "https://armands.blog"
 title = "Armand's Blog"
-theme = "armands-blog"
 publishDir = "docs"
 
 defaultContentLanguage = "en"
@@ -54,3 +53,26 @@ googleAnalytics = ""
   category = "categories"
   tag = "tags"
   series = "series"
+
+# Téma-lista: armands-blog (vendored) + armands-ui (themes/armands-ui, git
+# submodule). A `theme` helyett module.imports, mert az armands-ui-ból csak a
+# dizájnréteg, az Iconoir ikonok + icon.html és a zászlók kellenek (a dev/site
+# fontjai, faviconjai, scriptjei nem). Sorrend = elsőbbség.
+[module]
+  [[module.imports]]
+    path = "armands-blog"
+  [[module.imports]]
+    path = "armands-ui"
+    [[module.imports.mounts]]
+      source = "assets"
+      target = "assets"
+    [[module.imports.mounts]]
+      source = "layouts"
+      target = "layouts"
+    # a dizájnréteg egyetlen fájlja Sass-modulként: @use 'armands-ui'
+    [[module.imports.mounts]]
+      source = "static/assets/stylesheets/armands-ui.css"
+      target = "assets/sass/armands-ui.css"
+    [[module.imports.mounts]]
+      source = "static/assets/flags"
+      target = "static/assets/flags"
