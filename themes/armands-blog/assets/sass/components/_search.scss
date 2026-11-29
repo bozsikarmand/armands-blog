@@ -445,19 +445,15 @@
 .navbar > .search {
   width: auto;
   max-width: none;
-  margin: auto calc(266px + 1rem) auto 1rem;
+  /* A menü abszolút pozíciójú (right: 7.25rem, a HU feliratokkal ~155px
+     széles), ezért a kereső jobb margója: 7.25rem + 10rem menü + 1rem térköz.
+     Minden ≥770px szélességen ugyanaz, így a menü sosem csúszik a keresőre. */
+  margin: auto calc(7.25rem + 10rem + 1rem) auto 1rem;
   align-self: center;
 
   @media only screen and (min-width: 770px) {
     grid-column: 2;
     grid-row: 1;
-  }
-
-  /* ≤1280px: a jobb oldali sáv (menüpont ~68px + eszközök ~110px +
-     térközek ≈ 193px) – a 6rem (96px) kevés volt: a kereső a menüpontra és
-     a téma-gombra csúszott; 12.5remmel (~200px) a menüpont előtt véget ér */
-  @media only screen and (max-width: 1280px) {
-    margin-right: 12.5rem;
   }
 
   .input {
