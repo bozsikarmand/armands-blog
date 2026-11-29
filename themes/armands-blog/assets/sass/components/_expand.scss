@@ -1,3 +1,4 @@
+@use "../abstracts" as *;
 .expand {
   position: relative;
   margin: 1.5rem 0;
@@ -34,9 +35,9 @@
       font-family: $title-font;
       font-size: 15.2px;
       li {
-        list-style-type: '📂 ';
+        list-style-type: disc;
         li {
-          list-style-type: '📄 ';
+          list-style-type: circle;
         }
       }
     }

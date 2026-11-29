@@ -18,7 +18,7 @@ categories:
 
 <blockquote>6tag 4.1 will dramatically improve image quality! See samples here! [http://t.co/exgwL0ONjY](http://t.co/exgwL0ONjY) [#windowsphone](https://twitter.com/hashtag/windowsphone?src=hash) [#wpdev](https://twitter.com/hashtag/wpdev?src=hash)
 
-— Rudy Huyn (@RudyHuyn) [March 31, 2015](https://twitter.com/RudyHuyn/status/582728497858252800)</blockquote>
+– Rudy Huyn (@RudyHuyn) [March 31, 2015](https://twitter.com/RudyHuyn/status/582728497858252800)</blockquote>
 
 
 

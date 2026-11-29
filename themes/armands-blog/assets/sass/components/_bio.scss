@@ -1,3 +1,4 @@
+@use "../abstracts" as *;
 .bio {
   @include flexbox();
   @include justify-content(center);

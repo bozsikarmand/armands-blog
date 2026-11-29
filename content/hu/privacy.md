@@ -2,7 +2,7 @@
 title: Adatkezelési tájékoztató
 date: 2026-11-08
 slug: privacy
-_build:
+build:
   list: never
   render: always
 ---

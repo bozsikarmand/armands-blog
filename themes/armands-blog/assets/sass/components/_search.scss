@@ -1,3 +1,4 @@
+@use "../abstracts" as *;
 .search {
   position: relative;
   border-radius: 0.25rem;
@@ -141,10 +142,6 @@
         font-family: $title-font;
         font-size: 1.5rem;
         margin: 0.25rem 0;
-
-        &::before {
-          content: "📋 ";
-        }
       }
 
       &--desc {
@@ -186,10 +183,6 @@
     
     @include themify($themes) {
       color: themed('body-color');
-    }
-
-    &::before {
-      content: '📄 ';
     }
   }
 
@@ -414,10 +407,6 @@
       margin: 0.25rem 0;
       @include themify($themes) {
         color: themed('body-color');
-      }
-
-      &::before {
-        content: "📋 ";
       }
     }
 

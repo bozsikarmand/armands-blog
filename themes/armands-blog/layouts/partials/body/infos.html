@@ -1,14 +1,14 @@
 {{ $params := .Params }}
 <div class="single__infos">
-  <time class="single__info" title="{{ i18n "tooltip-written" }}">📅&nbsp;{{ (time.Format (i18n "single-dateformat") .Date) }} </time>
+  <time class="single__info" title="{{ i18n "tooltip-written" }}">{{ partial "icon.html" "calendar" }}&nbsp;{{ (time.Format (i18n "single-dateformat") .Date) }} </time>
   {{ if ne ((time.Format (i18n "summary-dateformat") .Date)) ((time.Format (i18n "summary-dateformat") .Lastmod)) }}
-  &nbsp;&middot;&nbsp; <time class="single__info" title="{{ i18n "tooltip-modified" }}"> 📝&nbsp;{{ (time.Format (i18n "single-dateformat") .Lastmod) }} </time>
+  &nbsp;&middot;&nbsp; <time class="single__info" title="{{ i18n "tooltip-modified" }}"> {{ partial "icon.html" "edit-pencil" }}&nbsp;{{ (time.Format (i18n "single-dateformat") .Lastmod) }} </time>
   {{ end }}
-  &nbsp;&middot;&nbsp; <span class="single__info" title="{{ i18n "tooltip-reading-time" }}"> ☕&nbsp;{{ .ReadingTime }}&nbsp;{{ i18n "reading-time" }} </span>
+  &nbsp;&middot;&nbsp; <span class="single__info" title="{{ i18n "tooltip-reading-time" }}"> {{ partial "icon.html" "clock" }}&nbsp;{{ .ReadingTime }}&nbsp;{{ i18n "reading-time" }} </span>
   {{ with .Params.Author }}
-  &nbsp;&middot;&nbsp; <span class="single__info" title="{{ i18n "single-writtenBy" }}">{{if $params.AuthorEmoji }}{{ $params.AuthorEmoji }}{{ else }}✍️{{ end }}&nbsp;{{ if eq . "bozsikarmand" }}{{ $.Param "myname" }}{{ else }}{{ . }}{{ end }}</span>
+  &nbsp;&middot;&nbsp; <span class="single__info" title="{{ i18n "single-writtenBy" }}">{{if $params.AuthorEmoji }}{{ $params.AuthorEmoji }}{{ else }}{{ partial "icon.html" "user" }}{{ end }}&nbsp;{{ if eq . "bozsikarmand" }}{{ $.Param "myname" }}{{ else }}{{ . }}{{ end }}</span>
   {{ end }}
   <span class="single__info">
-    {{ if (and .Site.Params.enableBusuanzi .Site.Params.busuanziPagePV) }} &middot; 👀<span id="busuanzi_value_page_pv">...</span> {{ i18n "counter-page-pv" }}{{ end }}
+    {{ if (and .Site.Params.enableBusuanzi .Site.Params.busuanziPagePV) }} &middot; {{ partial "icon.html" "eye" }}<span id="busuanzi_value_page_pv">...</span> {{ i18n "counter-page-pv" }}{{ end }}
   </span>
 </div>

@@ -1,5 +1,5 @@
-{{ $js := site.Data.lib.js }}
-{{ $css := site.Data.lib.css }}
+{{ $js := hugo.Data.lib.js }}
+{{ $css := hugo.Data.lib.css }}
 
 {{ $clipboard := resources.Get "js/clipboard.min.js" | resources.Fingerprint }}
 <script defer src="{{ $clipboard.RelPermalink }}"></script>
@@ -269,7 +269,7 @@
       newElemInner.style.position = 'absolute';
       newElemInner.style.top = '50%';
       newElemInner.style.transform = 'translateY(-50%)';
-      newElemInner.innerText = "🔗";
+      newElemInner.innerHTML = {{ partial "icon.html" "link" | jsonify | safeJS }};
 
       if (languagedir === "rtl") {
         newElemInner.style.left = '-2rem';
@@ -484,7 +484,7 @@
 
     // ========================= flowchart.js ==========================
     if (lib && lib.includes('flowchartjs')) {
-      {{ $flowchartjs := site.Data.flowchartjs }}
+      {{ $flowchartjs := hugo.Data.flowchartjs }}
       var options = JSON.parse({{ $flowchartjs | jsonify }});
       var jsonContent = null;
 
@@ -514,7 +514,7 @@
 
     // ====================== js-sequence-diagram ======================
     if (lib && lib.includes('msc')) {
-      {{ $msc := site.Data.msc }}
+      {{ $msc := hugo.Data.msc }}
       var options = JSON.parse({{ $msc | jsonify }});
       var jsonContent = null;
 

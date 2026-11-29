@@ -3,7 +3,7 @@
   <button type="button" class="sidebar-random__btn" data-random-post
           data-index="{{ "index.json" | relLangURL }}"
           aria-label="{{ i18n "random-post" | default "Random post" }}">
-    {{ i18n "random-post" | default "🎲 Random post" }}
+    {{ partial "icon.html" "dice-five" }} {{ i18n "random-post" | default "Random post" }}
   </button>
 </section>
 <hr class="hr-fade sidebar-hr" />

@@ -19,7 +19,7 @@ A mai napon az 1.2.0 verzióra frissült a Windows Phone áruházban, a VLC. Ugy
 
 <blockquote>VLC for Windows Phone 1.2.0 is being deployed on the store, in beta. This should bring numerous improvements and partial hardware decoding.
 
-— VideoLAN (@videolan) [March 20, 2015](https://twitter.com/videolan/status/578857665071308801)</blockquote>
+– VideoLAN (@videolan) [March 20, 2015](https://twitter.com/videolan/status/578857665071308801)</blockquote>
 
 
 

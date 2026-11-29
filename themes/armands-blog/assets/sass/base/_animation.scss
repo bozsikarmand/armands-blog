@@ -1,3 +1,4 @@
+@use "../abstracts" as *;
 @include keyframes(slide-in-down) {
   0% {
     transform: translate(0,-12%);

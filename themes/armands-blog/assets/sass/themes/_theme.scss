@@ -1,16 +1,16 @@
-@import 'dark';
-@import 'light';
-@import 'hacker';
-@import 'solarized';
-@import 'kimbie';
-@import 'monolight';
+@use 'dark' as *;
+@use 'light' as *;
+@use 'hacker' as *;
+@use 'solarized' as *;
+@use 'kimbie' as *;
+@use 'monolight' as *;
 
-@import 'darkcode';
-@import 'lightcode';
-@import 'hackercode';
-@import 'solarizedcode';
-@import 'kimbiecode';
-@import 'monolightcode';
+@use 'darkcode' as *;
+@use 'lightcode' as *;
+@use 'hackercode' as *;
+@use 'solarizedcode' as *;
+@use 'kimbiecode' as *;
+@use 'monolightcode' as *;
 
 $themes: (
   dark: $dark,

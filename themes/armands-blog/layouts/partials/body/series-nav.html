@@ -2,8 +2,12 @@
 {{ if $series }}
   {{ $seriesName := (index $series 0) | default $series }}
   {{ $seriesPages := slice }}
-  {{ range (where site.RegularPages ".Params.series" "intersect" (slice $seriesName)) }}
-    {{ $seriesPages = $seriesPages | append . }}
+  {{ range $sp := site.RegularPages }}
+    {{ with .Params.series }}
+      {{ if or (and (reflect.IsSlice .) (in . $seriesName)) (eq . $seriesName) }}
+        {{ $seriesPages = $seriesPages | append $sp }}
+      {{ end }}
+    {{ end }}
   {{ end }}
   {{ $seriesPages = sort $seriesPages "Date" "asc" }}
   {{ if gt (len $seriesPages) 1 }}
@@ -20,10 +24,10 @@
       </div>
       <div class="series-nav__links">
         {{ if gt $cur 0 }}
-        <a href="{{ $prev.RelPermalink }}" class="series-nav__prev">← {{ $prev.Title }}</a>
+        <a href="{{ $prev.RelPermalink }}" class="series-nav__prev">{{ partial "icon.html" "nav-arrow-left" }} {{ $prev.Title }}</a>
         {{ end }}
         {{ if lt $cur (sub (len $seriesPages) 1) }}
-        <a href="{{ $next.RelPermalink }}" class="series-nav__next">{{ $next.Title }} →</a>
+        <a href="{{ $next.RelPermalink }}" class="series-nav__next">{{ $next.Title }} {{ partial "icon.html" "nav-arrow-right" }}</a>
         {{ end }}
       </div>
     </nav>

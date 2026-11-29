@@ -101,7 +101,7 @@ other = "This page looks best with JavaScript enabled"
 other = "TOP POSTS"
 
 [random-post]
-other = "🎲 Random post"
+other = "Random post"
 [search-shortcut-hint]
 other = "Jump to search (Ctrl+K or /)"
 

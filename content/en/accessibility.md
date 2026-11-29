@@ -2,7 +2,7 @@
 title: Accessibility statement
 date: 2026-11-08
 slug: accessibility
-_build:
+build:
   list: never
   render: always
 ---

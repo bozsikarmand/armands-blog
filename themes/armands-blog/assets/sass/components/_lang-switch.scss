@@ -1,3 +1,4 @@
+@use "../abstracts" as *;
 // Kattintásra nyíló nyelvválasztó (hover helyett) – navbar + footer
 .lang-switch {
   position: relative;
@@ -164,12 +165,17 @@
   line-height: 1;
 }
 
+.theme-toggle__icon .au-icon,
+.lang-switch__btn .au-icon {
+  display: block;
+}
+
 body.theme__dark .theme-toggle__icon--sun {
-  display: inline;
+  display: inline-flex;
 }
 
 body.theme__monolight .theme-toggle__icon--moon {
-  display: inline;
+  display: inline-flex;
 }
 
 // Mobilon a desktop eszköz-sáv helyett a mobil-menü ikonjai szolgálnak

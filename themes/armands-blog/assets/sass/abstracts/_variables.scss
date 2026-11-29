@@ -1,4 +1,4 @@
-@import "../themes/theme";
+@use "config" as *;
 
 $text-font-stack: $content-font, 
               'Muli',

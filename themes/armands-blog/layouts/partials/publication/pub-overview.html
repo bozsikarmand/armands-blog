@@ -18,7 +18,7 @@
                 </div>
                 <div class="pub__box--links" data-dir="{{ if ne ($.Param "languagedir") "rtl" }}ltr{{ else }}rtl{{ end }}">
                   <a href="{{ .FirstSection.Permalink }}/{{ .Params.ENTRYTYPE }}">
-                    🎯 {{ .Params.ENTRYTYPE }}
+                    {{ .Params.ENTRYTYPE }}
                   </a>
                   {{ partial "publication/pub-tags" . }}
                   {{ with .Params.links }}

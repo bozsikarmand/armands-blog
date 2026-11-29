@@ -1,3 +1,4 @@
+@use "../abstracts" as *;
 .grid {
   position: relative;
   margin-bottom: 1rem;
@@ -109,7 +110,7 @@
         }
 
         &::after {
-          content: "➖🔍➖";
+          content: "+";
         }
       }
     }
