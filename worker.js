@@ -11,6 +11,13 @@ const NOT_FOUND_PAGES = {
 
 export default {
   async fetch(request, env) {
+    // A gyökér szerveroldali 301-gyel az angol (alapértelmezett) nyelvre visz:
+    // nincs JS-es átirányító oldal, így nincs üres/fehér villanás.
+    const reqUrl = new URL(request.url);
+    if (reqUrl.pathname === '/' || reqUrl.pathname === '/index.html') {
+      return Response.redirect(new URL('/en/' + reqUrl.search, reqUrl), 301);
+    }
+
     const res = await env.ASSETS.fetch(request);
     if (res.status !== 404) return res;
 

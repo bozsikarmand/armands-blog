@@ -7,6 +7,8 @@ directory = "docs"
 binding = "ASSETS"
 # A 404-kezelést a worker.js végzi (Accept-Language alapján tematikus, keresős oldal)
 not_found_handling = "none"
+# A gyökeret a worker 301-gyel az /en/-re irányítja (nincs JS-es átirányító villanás)
+run_worker_first = ["/", "/index.html"]
 
 # Rebuild trigger: theme submodule now public
 
