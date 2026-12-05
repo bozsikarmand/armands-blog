@@ -4,6 +4,9 @@
   weight = 1
   languagedir = "ltr"
   contentdir = "content/en"
+  [en.params.armandsUI.og]
+    name = "Armand Viktor Bozsik"
+    line = "Blog"
 
 [hu]
   title = "Blog"
@@ -11,6 +14,9 @@
   weight = 2
   languagedir = "ltr"
   contentdir = "content/hu"
+  [hu.params.armandsUI.og]
+    name = "Bozsik Armand Viktor"
+    line = "Blog"
   [hu.params]
     myname = "Bozsik Armand Viktor"
     organization = "Szoftverfejlesztő · ERP, Oracle APEX, PL/SQL"

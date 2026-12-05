@@ -91,3 +91,7 @@ googleAnalytics = ""
     [[module.imports.mounts]]
       source = "static/assets/flags"
       target = "static/assets/flags"
+    # az OG-kép (armands-ui/og.html) fontjai
+    [[module.imports.mounts]]
+      source = "static/assets/fonts/google-webfonts/truetype"
+      target = "assets/armands-ui/fonts"

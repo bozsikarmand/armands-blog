@@ -55,14 +55,19 @@
     <meta property="twitter:description" content="{{ $.Param "description" }}">
   {{ end }}
 {{ else }}
-  {{ with ($.Param "ogDefaultImage" | default "/images/og-default.png") }}
-    <meta property="og:image" content="{{ . | absURL }}">
-    <meta property="og:image:url" content="{{ . | absURL }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:app:name:iphone" content="{{ $.Site.Title }}">
-    <meta property="twitter:title" content="{{ $.Param "title" }}">
-    <meta property="twitter:description" content="{{ $.Param "description" }}">
+  {{/* armands-ui jelenlétében generált megosztási kép (név + cím), egyébként az alapkép. */}}
+  {{ if templates.Exists "partials/armands-ui/og.html" }}
+    {{ partial "armands-ui/og.html" (dict "page" .) }}
+  {{ else }}
+    {{ with ($.Param "ogDefaultImage" | default "/images/og-default.png") }}
+      <meta property="og:image" content="{{ . | absURL }}">
+      <meta property="og:image:url" content="{{ . | absURL }}">
+      <meta name="twitter:card" content="summary_large_image">
+    {{ end }}
   {{ end }}
+  <meta name="twitter:app:name:iphone" content="{{ $.Site.Title }}">
+  <meta property="twitter:title" content="{{ $.Param "title" }}">
+  <meta property="twitter:description" content="{{ $.Param "description" }}">
 {{ end }}
 {{ hugo.Generator }}
 <meta name="msapplication-TileColor" content="{{ $.Scratch.Get "themeTitleColor" | default "#fff" }}">
