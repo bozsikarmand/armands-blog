@@ -12,8 +12,12 @@
   name = "Rólam"
   url = "/hu/about/"
   weight = 10
+  [main.params]
+    icon = "user"
 
 [[main]]
   name = "Laborok"
   url = "https://labs.armands.dev"
   weight = 20
+  [main.params]
+    icon = "flask"

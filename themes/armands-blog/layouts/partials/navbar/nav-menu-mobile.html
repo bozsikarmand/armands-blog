@@ -26,7 +26,7 @@
 
         {{ range .Children }}
           <li class="navbarm__menu--item navbarm__menu--subitem">
-            <a href="{{ .URL | relLangURL }}">{{ safeHTML .Name }}</a>
+            <a href="{{ .URL | relLangURL }}">{{ with .Params.icon }}{{ if resources.Get (printf "icons/%s.svg" .) }}{{ partial "icon.html" . }} {{ end }}{{ end }}{{ safeHTML .Name }}</a>
           </li>
         {{ end }}
 

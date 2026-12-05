@@ -446,9 +446,9 @@
   width: auto;
   max-width: none;
   /* A menü abszolút pozíciójú (right: 7.25rem, a HU feliratokkal ~155px
-     széles), ezért a kereső jobb margója: 7.25rem + 10rem menü + 1rem térköz.
+     széles), ezért a kereső jobb margója: 7.25rem + 13rem menü (ikonokkal) + 1rem térköz.
      Minden ≥770px szélességen ugyanaz, így a menü sosem csúszik a keresőre. */
-  margin: auto calc(7.25rem + 10rem + 1rem) auto 1rem;
+  margin: auto calc(7.25rem + 13rem + 1rem) auto 1rem;
   align-self: center;
 
   @media only screen and (min-width: 770px) {

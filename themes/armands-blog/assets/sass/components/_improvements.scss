@@ -100,7 +100,11 @@
 }
 
 // Lábléc RSS-link: Iconoir „rss-feed” (vonalas) ikon a 32 px-es social ikonok mellé
-.social__rss .au-icon {
+.footer__social .social a .au-icon {
   width: 28px;
   height: 28px;
 }
+
+// Menüpont-ikon (armands-ui Iconoir) és felirat közötti térköz
+.navbar__menu-item .au-icon,
+.navbar__menu-mobile .au-icon { margin-right: 0.3em; }

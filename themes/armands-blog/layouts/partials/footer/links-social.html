@@ -1,12 +1,20 @@
 {{ if $.Param "showSocialLinks" }}
+{{/* armands-ui jelenlétében Iconoir/Simple Icons ikon (egységes a többi oldallal),
+     egyébként a téma saját SVG-je. */}}
+{{ $iconMap := dict "twitter" "x" "gitlab" "gitlab-full" "stack-overflow" "stackoverflow" "teams" "windows" }}
 <div class="footer__social">
   <div class="social">
     {{ range $name, $path := $.Param "socialOptions" }}
       {{ if $path }}
+      {{ $icon := index $iconMap $name | default $name }}
       <a href="{{ $path | safeURL }}" title="{{ $name }}" aria-label="{{ $name }}">
-        {{ partial (print "svgs/social/" $name ".svg") (dict "width" 32 "height" 32) }}
+        {{ if resources.Get (printf "icons/%s.svg" $icon) }}
+          {{ partial "icon.html" $icon }}
+        {{ else }}
+          {{ partial (print "svgs/social/" $name ".svg") (dict "width" 32 "height" 32) }}
+        {{ end }}
       </a>
-      {{ end }}      
+      {{ end }}
     {{ end }}
     {{ partial "footer/links-feed.html" . }}
   </div>

@@ -19,7 +19,7 @@
     </div>
   </div>
   {{ else }}
-  <a href="{{ .URL | relLangURL }}" class="navbar__menu-item navbar__slide-down {{ if $active }}active{{ end }}" dir="{{ if ne ($.Param "languagedir") "rtl" }}ltr{{ else }}rtl{{ end }}" data-ani="{{ $.Site.Params.enableUiAnimation | default "true" }}">{{ safeHTML .Name }}</a>
+  <a href="{{ .URL | relLangURL }}" class="navbar__menu-item navbar__slide-down {{ if $active }}active{{ end }}" dir="{{ if ne ($.Param "languagedir") "rtl" }}ltr{{ else }}rtl{{ end }}" data-ani="{{ $.Site.Params.enableUiAnimation | default "true" }}">{{ with .Params.icon }}{{ if resources.Get (printf "icons/%s.svg" .) }}{{ partial "icon.html" . }} {{ end }}{{ end }}{{ safeHTML .Name }}</a>
   {{ end }}
   {{ end }}
 </div>
