@@ -5,7 +5,8 @@ other = "Search"
 other = "Jan 2, 2006"
 
 [reading-time]
-other = "min read"
+one = "{{ .Count }} min read"
+other = "{{ .Count }} min read"
 
 [tags]
 other = "Tags"
@@ -32,7 +33,7 @@ other = "2006-01-02"
 other = "Jan, 2006"
 
 [single-related]
-other = "See Also"
+other = "Related posts"
 
 [single-writtenBy]
 other = "WRITTEN BY"
@@ -116,3 +117,6 @@ other = "Try searching for what you were looking for:"
 
 [not-found-home]
 other = "Back to home"
+
+[rss-feed]
+other = "RSS feed"

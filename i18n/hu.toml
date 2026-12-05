@@ -5,7 +5,8 @@ other = "Keresés"
 other = ":date_medium"
 
 [reading-time]
-other = "perces olvasás"
+one = "{{ .Count }} perc olvasás"
+other = "{{ .Count }} perc olvasás"
 
 [tags]
 other = "Címkék"
@@ -32,7 +33,7 @@ other = "2006-01-02"
 other = ":date_medium"
 
 [single-related]
-other = "Kapcsolódó"
+other = "Kapcsolódó bejegyzések"
 
 [single-writtenBy]
 other = "ÍRTA"
@@ -133,3 +134,6 @@ other = "Keresd meg, amit kerestél:"
 
 [not-found-home]
 other = "Vissza a főoldalra"
+
+[rss-feed]
+other = "RSS-hírcsatorna"

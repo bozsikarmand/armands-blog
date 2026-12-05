@@ -1,14 +1,7 @@
-{{ if $.Param "showFeedLinks" }}
-  {{ if not (in ($.Param "notAllowedTypesInHomeFeed") .Type) }}
-  {{ $exclude := slice "tags" "series" "categories" }}
-    {{ if not (in $exclude .Type) }}
-      <a href="{{ if eq hugo.Version "0.65.2" }}{{ .CurrentSection.FirstSection.Permalink }}{{ else }}{{ .FirstSection.Permalink }}{{ end }}/index.xml" type="application/rss+xml" title="RSS" aria-label="RSS Feed Link">
-        {{ partial "svgs/etc/rss.svg" (dict "width" 32 "height" 32) }}
-      </a>
-    {{ else }}
-      <a href="{{ .Permalink }}/index.xml" type="application/rss+xml" title="RSS" aria-label="RSS Feed Link">
-        {{ partial "svgs/etc/rss.svg" (dict "width" 32 "height" 32) }}
-      </a>
-    {{ end }}
-  {{ end }}
-{{ end }}
+{{- /* RSS: az aktuális nyelv fő feedje (pl. /en/index.xml, /hu/index.xml),
+     Iconoir „rss-feed” ikonnal (assets/icons/rss-feed.svg). */ -}}
+{{- if $.Param "showFeedLinks" }}
+  {{- with site.Home.OutputFormats.Get "rss" }}
+      <a href="{{ .RelPermalink }}" class="social__rss" type="application/rss+xml" title="{{ i18n "rss-feed" }}" aria-label="{{ i18n "rss-feed" }}">{{ partial "icon.html" "rss-feed" }}</a>
+  {{- end }}
+{{- end }}

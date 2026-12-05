@@ -1,19 +1,18 @@
-<section class="related">
-    {{ $related := .Site.RegularPages.Related . | first 5 }}
-    {{ with $related }}
-    <h1 class="related__title">
-      <hr class="hr-dots"/>
-      <div>
-        {{ i18n "single-related" }}
-      </div>
-      <hr class="hr-dots"/>
-    </h1>
-    <ul class="related-ul">
-        {{ range . }}
-        <li>
-          <a href="{{ .RelPermalink }}" class="related__link">{{ .Title }}</a>
-        </li>
-        {{ end }}
-    </ul>
-    {{ end }}
-  </section>
+{{- /* Kapcsolódó bejegyzések: a site `[related]` konfigurációja szerint
+     (tags/series/categories), csak az aktuális nyelv (site) és szekció
+     oldalai közül, max. 3; találat nélkül semmi sem renderelődik. */ -}}
+{{- $pool := where site.RegularPages "Section" .Section -}}
+{{- $related := $pool.Related . | first 3 -}}
+{{- with $related }}
+<section class="related" aria-labelledby="related-title">
+  <h2 class="related__title" id="related-title">{{ i18n "single-related" }}</h2>
+  <ul class="related-ul">
+    {{- range . }}
+    <li class="related__item">
+      <a href="{{ .RelPermalink }}" class="related__link">{{ .Title }}</a>
+      <span class="related__meta caption"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format (i18n "summary-dateformat") .Date }}</time> &middot; {{ i18n "reading-time" .ReadingTime }}</span>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}

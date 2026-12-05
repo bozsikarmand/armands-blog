@@ -1,6 +1,10 @@
 {{ range .AlternativeOutputFormats }}
 <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" title="{{ .Name }}" href="{{ .Permalink | safeURL }}">
 {{ end }}
+{{- /* A nyelv fő RSS-feedje minden oldalon (a kezdőlapon a fenti ciklus már kiadja). */}}
+{{- if not .IsHome }}{{ with site.Home.OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} – {{ i18n "rss-feed" }}" href="{{ .Permalink | safeURL }}">
+{{- end }}{{ end }}
 <meta name="description" content="{{ $.Param "description" }}" />
 {{ with $.Params.keywords }}
 <meta name="keywords" content="{{ delimit $.Params.keywords "," }}">
